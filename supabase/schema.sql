@@ -1,0 +1,14 @@
+create extension if not exists pgcrypto;
+create table if not exists public.profiles(id uuid primary key references auth.users(id) on delete cascade,phone text,display_name text,role text not null default 'student' check(role in ('student','merchant','admin')),created_at timestamptz not null default now());
+create table if not exists public.payments(id uuid primary key default gen_random_uuid(),user_id uuid not null references auth.users(id) on delete cascade,reference text not null unique,merchant text not null,description text,amount numeric(14,2) not null check(amount>0),currency text not null default 'ETB',status text not null default 'pending' check(status in ('pending','successful','failed','expired')),mode text not null default 'mock' check(mode in ('mock','open-payments')),provider_resource_id text,request_url text,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create index if not exists payments_user_created_idx on public.payments(user_id,created_at desc);
+alter table public.profiles enable row level security;
+alter table public.payments enable row level security;
+create policy "Users read own profile" on public.profiles for select using(auth.uid()=id);
+create policy "Users insert own profile" on public.profiles for insert with check(auth.uid()=id);
+create policy "Users update own profile" on public.profiles for update using(auth.uid()=id);
+create policy "Users read own payments" on public.payments for select using(auth.uid()=user_id);
+create policy "Users create own payments" on public.payments for insert with check(auth.uid()=user_id);
+create or replace function public.handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$ begin insert into public.profiles(id,phone) values(new.id,new.phone) on conflict(id) do update set phone=excluded.phone; return new; end; $$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_user();

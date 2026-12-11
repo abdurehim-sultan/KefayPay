@@ -1,0 +1,49 @@
+
+services:
+  # REACT FRONTEND
+  - type: web
+    name: kefaypay-frontend
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+
+      - key: VITE_API_URL
+        sync: false
+
+  # EXPRESS BACKEND
+  - type: web
+    name: kefaypay-backend
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      - key: SUPABASE_URL
+        sync: false
+
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+
+      - key: CLIENT_ORIGIN
+        sync: false
+
+      - key: PAYMENT_MODE
+        value: demo

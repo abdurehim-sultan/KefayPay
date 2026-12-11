@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #101a16;
+  color: #f7f7ef;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 42px;
+  border: 1px solid #46534a;
+  border-radius: 28px;
+  background: #1b211e;
+}
+
+.login-icon {
+  font-size: 36px;
+  margin-bottom: 25px;
+}
+
+.login-label {
+  color: #36c58b;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.login-card h1 {
+  font-size: 32px;
+  margin: 20px 0 12px;
+}
+
+.login-card p {
+  color: #b8c0ba;
+  line-height: 1.6;
+}
+
+.login-card label {
+  display: block;
+  margin: 24px 0 10px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 17px;
+  border-radius: 13px;
+  border: 1px solid #566159;
+  background: #222a25;
+  color: white;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 17px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 13px;
+  background: #36c58b;
+  color: #102019;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-card button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.login-card .back-button {
+  background: transparent;
+  color: #36c58b;
+}
+
+.login-card .success {
+  color: #48d99c;
+}
+
+.login-card .error {
+  color: #ff7777;
+}
+
+.login-card small {
+  display: block;
+  margin-top: 30px;
+  color: #aab4ad;
+}
+
+@media (max-width: 600px) {
+  .login-card {
+    padding: 26px;
+  }
+
+  .login-card h1 {
+    font-size: 27px;
+  }
+}

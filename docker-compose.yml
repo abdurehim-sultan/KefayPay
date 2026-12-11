@@ -1,0 +1,9 @@
+services:
+  kefaypay:
+    build: .
+    ports:
+      - "4000:4000"
+    env_file:
+      - server/.env
+    environment:
+      PORT: 4000

@@ -1,0 +1,19 @@
+{
+  "name": "kefaypay-server",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@interledger/open-payments": "^7.4.0",
+    "@supabase/supabase-js": "^2.57.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "helmet": "^8.1.0",
+    "telegraf": "^4.16.3"
+  }
+}
